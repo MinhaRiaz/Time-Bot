@@ -1,0 +1,9 @@
+// Sample data from the Stitch task screen.
+window.TimeBotSeedTasks = [
+      { id: 1, title: 'DBMS Exam Preparation', desc: 'Review B-Trees, Normalization & SQL Joins', cat: 'Study', date: 'Dec 20', dateKey: 'tomorrow', deadlineTag: 'Due Tomorrow', time: '9:00 AM', dur: '180 min', flex: 'Fixed', priority: 'High', rem: '6:00 PM', remActive: true, repeat: 'Once', status: 'Pending' },
+      { id: 2, title: 'Software Engineering Assignment 3', desc: 'Submit UML sequence diagram PDF on portal', cat: 'Assignments', date: 'Dec 21', dateKey: 'week', deadlineTag: 'Upcoming', time: '11:59 PM', dur: '90 min', flex: 'Fixed', priority: 'High', rem: '7:00 PM', remActive: true, repeat: 'Once', status: 'Awaiting Materials' },
+      { id: 3, title: 'Data Structures Lab Notes', desc: 'Organize lecture slides from Week 11', cat: 'University', date: 'Dec 19', dateKey: 'today', deadlineTag: '', time: '4:00 PM', dur: '45 min', flex: 'Flexible', priority: 'Medium', rem: '3:30 PM', remActive: true, repeat: 'Weekly', status: 'Completed' },
+      { id: 4, title: 'Evening Walk & Stretching', desc: '25-minute outdoor walk around campus', cat: 'Health', date: 'Dec 19', dateKey: 'today', time: '5:30 PM', dur: '30 min', flex: 'Flexible', priority: 'Medium', rem: '5:20 PM', remActive: true, repeat: 'Daily', status: 'Pending', deadlineTag: '' },
+      { id: 5, title: 'Pick up Library Reference Book', desc: 'Database System Concepts 7th Ed.', cat: 'Personal', date: 'Dec 20', dateKey: 'tomorrow', time: '1:00 PM', dur: '20 min', flex: 'Flexible', priority: 'Low', rem: '12:30 PM', remActive: false, repeat: 'Once', status: 'Rescheduled', deadlineTag: '' },
+      { id: 6, title: 'OS Lab Worksheet 5', desc: 'Submit process scheduling trace', cat: 'Assignments', date: 'Dec 18', dateKey: 'today', time: '2:00 PM', dur: '45 min', flex: 'Fixed', priority: 'High', rem: '1:00 PM', remActive: true, repeat: 'Once', status: 'Overdue', deadlineTag: 'Overdue' }
+    ];

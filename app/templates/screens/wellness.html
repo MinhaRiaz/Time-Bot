@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health &amp; Wellness — Time Bot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="/static/css/timebot.css">
+<link rel="stylesheet" href="/static/css/interface.css">
+<link rel="stylesheet" href="/static/css/workspace.css">
+<script src="/static/js/seed.js"></script>
+<script src="/static/js/state.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24" >
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface px-page-margin py-4 border-b border-outline-variant flex items-center justify-between gap-3">
+      <a href="/dashboard" aria-label="Back to Home" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col items-center">
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Health &amp; Wellness</h1>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Balanced Everyday Care</span>
+      </div>
+      <span class="w-10 h-10 rounded-full bg-primary-soft text-primary flex items-center justify-center" aria-hidden="true">
+        <span class="material-symbols-outlined text-title-lg">spa</span>
+      </span>
+    </header>
+
+    <main class="px-page-margin pt-4 flex flex-col gap-gutter-md">
+      <!-- A. Eating Routine -->
+      <section class="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant</span>
+            </span>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Eating Routine</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Balanced, non-restrictive meals</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">4 Meals</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between gap-2 cursor-pointer">
+            <div>
+              <span class="block font-label text-label-md text-on-surface">Breakfast</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">8:00 AM</span>
+            </div>
+            <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant">
+          </label>
+          <label class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between gap-2 cursor-pointer">
+            <div>
+              <span class="block font-label text-label-md text-on-surface">Lunch</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1:30 PM</span>
+            </div>
+            <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant">
+          </label>
+          <label class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between gap-2 cursor-pointer">
+            <div>
+              <span class="block font-label text-label-md text-on-surface">Evening Snack</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4:30 PM</span>
+            </div>
+            <input type="checkbox" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant">
+          </label>
+          <label class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between gap-2 cursor-pointer">
+            <div>
+              <span class="block font-label text-label-md text-on-surface">Dinner</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">8:00 PM</span>
+            </div>
+            <input type="checkbox" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant">
+          </label>
+        </div>
+      </section>
+
+      <!-- B. Hydration -->
+      <section class="bg-secondary-container rounded-2xl p-5 border border-outline-variant flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-surface-container-lowest text-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">water_drop</span>
+            </span>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-secondary-container">Hydration</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary-container">Gentle hourly water reminders</p>
+            </div>
+          </div>
+          <span id="water-count" aria-live="polite" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-secondary-container tabular-nums">0 / 12</span>
+        </div>
+
+        <div class="grid gap-1.5" style="grid-template-columns:repeat(6,minmax(0,1fr))" id="water-glasses" role="group" aria-label="Daily water glasses">
+          <!-- JS populated -->
+        </div>
+
+        <button id="water-add" type="button" onclick="addWater()" class="w-full py-2.5 rounded-full bg-surface-container-lowest text-secondary font-label text-label-md">
+          Mark Glass Completed
+        </button>
+      </section>
+
+      <!-- C. Physical Activity -->
+      <section class="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant shadow-sm flex flex-col gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-primary-soft text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions_walk</span>
+          </span>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Physical Activity</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Light movement &amp; study breaks</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between cursor-pointer">
+            <div>
+              <span class="block font-body text-body-md text-on-surface">Morning Desk Stretch</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">11:30 AM • 5 min</span>
+            </div>
+            <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant">
+          </label>
+          <label class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between cursor-pointer">
+            <div>
+              <span class="block font-body text-body-md text-on-surface">Evening Campus Walk</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">5:30 PM • 25 min</span>
+            </div>
+            <input type="checkbox" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant">
+          </label>
+        </div>
+      </section>
+
+      <!-- D. Sleep & Mental Wellness -->
+      <section class="bg-tertiary-container rounded-2xl p-5 border border-outline-variant flex flex-col gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-surface-container-lowest text-tertiary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bedtime</span>
+          </span>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-tertiary-container">Sleep &amp; Mental Wellness</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-tertiary-container">Restorative breaks &amp; screen-free wind-down</p>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-xl p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface">Study Break Reminder</span>
+            <span class="font-mono text-mono-sm text-tertiary tabular-nums">Every 50 min</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface">Screen-Free Relaxation</span>
+            <span class="font-mono text-mono-sm text-tertiary tabular-nums">9:45 PM</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface">Sleep Routine</span>
+            <span class="font-mono text-mono-sm text-tertiary tabular-nums">10:30 PM</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5 h-nav-height items-center px-2">
+        <a href="/dashboard" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="/planner" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Schedule</span>
+        </a>
+        <a href="/tasks" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Tasks</span>
+        </a>
+        <a href="/chat" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Chat</span>
+        </a>
+        <a href="/profile" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    let glasses = TimeBot.load("glasses", 0);
+    function renderWater() {
+      TimeBot.save("glasses", glasses);
+      const wrap = document.getElementById('water-glasses');
+      wrap.innerHTML = '';
+      for (let i = 1; i <= 12; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', `Glass ${i}`);
+        btn.setAttribute('aria-pressed', String(i <= glasses));
+        btn.onclick = () => { glasses = i; renderWater(); };
+        btn.className = i <= glasses
+          ? 'h-9 rounded-lg bg-secondary text-on-secondary flex items-center justify-center'
+          : 'h-9 rounded-lg bg-surface-container-lowest text-on-surface-variant flex items-center justify-center';
+        btn.innerHTML = `<span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>`;
+        wrap.appendChild(btn);
+      }
+      document.getElementById('water-count').textContent = `${glasses} / 12`;
+      const add = document.getElementById('water-add');
+      add.textContent = glasses >= 12 ? 'Completed' : 'Mark Glass Completed';
+      add.disabled = glasses >= 12;
+    }
+    function addWater() {
+      if (glasses < 12) { glasses++; renderWater(); }
+    }
+    renderWater();
+  </script>
+
+
+<script src="/static/js/icons.js"></script>
+<script src="/static/js/interface.js"></script>
+<script src="/static/js/workspace.js"></script>
+<script src="/static/js/wellness.js"></script>
+</body></html>

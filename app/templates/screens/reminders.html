@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications &amp; Reminders — Time Bot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="/static/css/timebot.css">
+<link rel="stylesheet" href="/static/css/interface.css">
+<link rel="stylesheet" href="/static/css/workspace.css">
+<script src="/static/js/seed.js"></script>
+<script src="/static/js/state.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24" >
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface px-page-margin py-4 border-b border-outline-variant flex items-center justify-between gap-3">
+      <a href="/dashboard" aria-label="Back to Home" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col items-center">
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Reminders</h1>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Task alarms and recurring reminders</span>
+      </div>
+      <button type="button" onclick="openRemModal()" aria-label="Add reminder" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+      </button>
+    </header>
+
+    <main class="px-page-margin pt-4 flex flex-col gap-gutter-md">
+      <!-- Segmented Tabs: All / Daily / Weekly / Custom -->
+      <section class="grid grid-cols-4 gap-1 p-1 rounded-full bg-surface-container-low border border-outline-variant" role="tablist" aria-label="Filter alarms by frequency">
+        <button type="button" onclick="setRemTab(&#39;All&#39;, this)" role="tab" aria-selected="true" class="rem-tab py-2 rounded-full bg-surface-container-lowest text-on-surface shadow-sm font-label text-label-sm">All</button>
+        <button type="button" onclick="setRemTab(&#39;Daily&#39;, this)" role="tab" aria-selected="false" class="rem-tab py-2 rounded-full text-on-surface-variant font-label text-label-sm">Daily</button>
+        <button type="button" onclick="setRemTab(&#39;Weekly&#39;, this)" role="tab" aria-selected="false" class="rem-tab py-2 rounded-full text-on-surface-variant font-label text-label-sm">Weekly</button>
+        <button type="button" onclick="setRemTab(&#39;Custom&#39;, this)" role="tab" aria-selected="false" class="rem-tab py-2 rounded-full text-on-surface-variant font-label text-label-sm">Custom</button>
+      </section>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" onclick="openLinkTask()" class="rounded-full bg-primary text-on-primary px-4 py-2">Link a task</button>
+        <button type="button" onclick="showTaskAlarms()" class="rounded-full bg-surface-container-low border border-outline-variant px-4 py-2">Task alarms</button>
+      </div>
+      <p id="alarm-action-status" role="status" aria-live="polite"></p>
+      <!-- Reminder Cards -->
+      <section id="reminders-list" class="flex flex-col gap-3">
+        <!-- JS populated -->
+      </section>
+    </main>
+
+    <!-- Add / Edit Reminder Modal -->
+    <div id="rem-modal" hidden class="fixed inset-0 z-50 bg-on-surface/30 flex items-end justify-center p-4">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant shadow-lg flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 id="rem-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">New Reminder</h2>
+          <button type="button" onclick="closeRemModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form onsubmit="saveReminder(event)" class="flex flex-col gap-3">
+          <input type="hidden" id="edit-rem-id">
+          <div id="reminder-fields" class="flex flex-col gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Title</span>
+            <input id="r-title" type="text" required placeholder="e.g., Evening Walk" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">Time</span>
+              <input id="r-time" type="time" value="08:00" required class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2 font-mono text-mono-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">Frequency</span>
+              <select id="r-freq" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2 text-body-md">
+                <option>Daily</option>
+                <option>Weekly</option>
+                <option>Custom</option>
+              </select>
+            </label>
+          </div>
+          <fieldset id="rem-days-label" hidden class="flex flex-col gap-2">
+            <legend>Day or days</legend>
+            <div id="rem-days" class="flex flex-wrap gap-2">
+              <label><input type="checkbox" value="0"> Mon</label>
+              <label><input type="checkbox" value="1"> Tue</label>
+              <label><input type="checkbox" value="2"> Wed</label>
+              <label><input type="checkbox" value="3"> Thu</label>
+              <label><input type="checkbox" value="4"> Fri</label>
+              <label><input type="checkbox" value="5"> Sat</label>
+              <label><input type="checkbox" value="6"> Sun</label>
+            </div>
+            <small id="rem-days-help"></small>
+          </fieldset>
+          </div>
+          <div id="task-alarm-fields" hidden class="flex flex-col gap-2">
+            <label><input id="task-alarm-enabled" type="checkbox"> Enable task alarm</label>
+            <label class="flex flex-col gap-2">
+              <span>Alarm time or offset</span>
+              <input id="task-alarm-time" type="text" placeholder="6:00 PM or 30m before" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2">
+            </label>
+            <small>Use a clock time on the task date or an offset before the task start.</small>
+          </div>
+          <p id="rem-form-error" role="alert"></p>
+          <button id="save-reminder" type="submit" class="w-full py-3 rounded-full bg-primary text-on-primary font-label text-label-lg">Save Reminder</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="link-task-modal" hidden class="fixed inset-0 z-50 bg-on-surface/30 flex items-end justify-center p-4">
+      <form id="link-task-form" class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant shadow-lg flex flex-col gap-3">
+        <h2 class="font-headline text-title-lg">Link a task alarm</h2>
+        <label class="flex flex-col gap-1">Task
+          <select id="link-task-select" required class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2"></select>
+        </label>
+        <label class="flex flex-col gap-1">Alarm time or offset
+          <input id="link-task-time" required value="30m before" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2">
+        </label>
+        <small>Uses the task date and repeat setting. Set a task start time for offsets.</small>
+        <p id="link-task-error" role="alert"></p>
+        <a href="/tasks" class="text-primary underline">Open tasks</a>
+        <div class="flex gap-2">
+          <button id="link-task-save" type="submit" class="rounded-full bg-primary text-on-primary px-4 py-2">Enable alarm</button>
+          <button type="button" onclick="closeLinkTask()" class="rounded-full bg-surface-container-low px-4 py-2">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Shared Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5 h-nav-height items-center px-2">
+        <a href="/dashboard" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="/planner" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Schedule</span>
+        </a>
+        <a href="/tasks" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Tasks</span>
+        </a>
+        <a href="/chat" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Chat</span>
+        </a>
+        <a href="/profile" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script src="/static/js/reminders.js"></script>
+
+
+<script src="/static/js/icons.js"></script>
+<script src="/static/js/interface.js"></script>
+<script src="/static/js/workspace.js"></script>
+</body></html>

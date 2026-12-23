@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Management — Time Bot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="/static/css/timebot.css">
+<link rel="stylesheet" href="/static/css/interface.css">
+<link rel="stylesheet" href="/static/css/workspace.css">
+<script src="/static/js/seed.js"></script>
+<script src="/static/js/state.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24" >
+
+    <!-- Header -->
+    <header class="px-page-margin pt-6 pb-3 flex items-center justify-between gap-3">
+      <div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Tasks</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Organize university, study &amp; life</p>
+      </div>
+      <div class="flex items-center gap-2">
+        
+        <button type="button" onclick="openTaskModal()" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+          <span data-design-text-token="label-md">Add</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-md">
+      <!-- Search, Date Filter & Sort -->
+      <section class="flex items-center gap-2">
+        <div class="relative flex-1 min-w-0">
+          <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 top-2.5 text-on-surface-variant text-title-lg">search</span>
+          <input id="task-search" type="search" oninput="filterTasks()" placeholder="Search tasks..." class="w-full rounded-full bg-surface-container-lowest border border-outline-variant pl-10 pr-4 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+        <select id="date-filter" onchange="filterTasks()" aria-label="Filter by date" class="rounded-full bg-surface-container-lowest border border-outline-variant px-3 py-2 text-label-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          <option value="all">All Dates</option>
+          <option value="today">Today</option>
+          <option value="tomorrow">Tomorrow</option>
+          <option value="week">This Week</option>
+        </select>
+        <select id="sort-filter" onchange="filterTasks()" aria-label="Sort tasks" class="rounded-full bg-surface-container-lowest border border-outline-variant px-3 py-2 text-label-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          <option value="priority">Priority</option>
+          <option value="date">Due Date</option>
+          <option value="category">Category</option>
+        </select>
+      </section>
+
+      <!-- Category Chips -->
+      <section class="flex items-center gap-2 overflow-x-auto pb-1" aria-label="Task categories">
+        <button type="button" onclick="setCategory(&#39;All&#39;, this)" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">All</button>
+        <button type="button" onclick="setCategory(&#39;University&#39;, this)" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">University</button>
+        <button type="button" onclick="setCategory(&#39;Assignments&#39;, this)" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Assignments</button>
+        <button type="button" onclick="setCategory(&#39;Study&#39;, this)" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Study</button>
+        <button type="button" onclick="setCategory(&#39;Personal&#39;, this)" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Personal</button>
+        <button type="button" onclick="setCategory(&#39;Health&#39;, this)" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Health</button>
+        <button type="button" onclick="setCategory(&#39;Other&#39;, this)" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Other</button>
+      </section>
+
+      <!-- Task Cards -->
+      <section id="tasks-container" class="flex flex-col gap-3">
+        <!-- Tasks rendered by script -->
+      </section>
+    </main>
+
+    <!-- Add / Edit Task Modal -->
+    <div id="task-modal" hidden class="fixed inset-0 z-50 bg-on-surface/30 flex items-end justify-center p-4">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant shadow-lg flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 id="task-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Add New Task</h2>
+          <button type="button" onclick="closeTaskModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form onsubmit="saveTask(event)" class="flex flex-col gap-3">
+          <input type="hidden" id="edit-task-id">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Task title</span>
+            <input id="f-title" type="text" required placeholder="e.g., Operating Systems Lab Report" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Description</span>
+            <textarea id="f-desc" rows="2" placeholder="Notes or submission details" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2 text-body-md"></textarea>
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">Category</span>
+              <select id="f-cat" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2 text-body-md">
+                <option>University</option>
+                <option>Assignments</option>
+                <option>Study</option>
+                <option>Personal</option>
+                <option>Health</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface">Priority</span>
+              <select id="f-priority" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2 text-body-md">
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+              </select>
+            </label>
+          </div>
+          <label class="flex items-center gap-2">
+            <input id="f-rem-active" type="checkbox">
+            <span>Enable task alarm</span>
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Due date</span>
+              <input id="f-date" type="text" placeholder="YYYY-MM-DD" required value="Dec 20" class="w-full rounded-md bg-surface border border-outline-variant px-2.5 py-2 text-body-sm">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Start time</span>
+              <input id="f-time" type="text" value="4:00 PM" class="w-full rounded-md bg-surface border border-outline-variant px-2.5 py-2 font-mono text-mono-sm">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Duration</span>
+              <input id="f-dur" type="text" value="90 min" class="w-full rounded-md bg-surface border border-outline-variant px-2.5 py-2 font-mono text-mono-sm">
+            </label>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Alarm time or offset</span>
+              <input id="f-rem" type="text" value="30m before" class="w-full rounded-md bg-surface border border-outline-variant px-2.5 py-2 text-body-sm">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Repeat</span>
+              <select id="f-repeat" class="w-full rounded-md bg-surface border border-outline-variant px-2.5 py-2 text-body-sm">
+                <option>Once</option>
+                <option>Daily</option>
+                <option>Weekly</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Scheduling</span>
+              <select id="f-flex" class="w-full rounded-md bg-surface border border-outline-variant px-2.5 py-2 text-body-sm">
+                <option>Flexible</option>
+                <option>Fixed</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="mt-1 w-full py-3 rounded-full bg-primary text-on-primary font-label text-label-lg">Save Task</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Shared Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5 h-nav-height items-center px-2">
+        <a href="/dashboard" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="/planner" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Schedule</span>
+        </a>
+        <a href="/tasks" aria-current="page" class="flex flex-col items-center justify-center gap-1 text-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Tasks</span>
+        </a>
+        <a href="/chat" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Chat</span>
+        </a>
+        <a href="/profile" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    let activeCat = 'All';
+    let selectedTaskId = null;
+    let tasks = [
+      { id: 1, title: 'DBMS Exam Preparation', desc: 'Review B-Trees, Normalization & SQL Joins', cat: 'Study', date: 'Dec 20', dateKey: 'tomorrow', deadlineTag: 'Due Tomorrow', time: '9:00 AM', dur: '180 min', flex: 'Fixed', priority: 'High', rem: '6:00 PM', remActive: true, repeat: 'Once', status: 'Pending' },
+      { id: 2, title: 'Software Engineering Assignment 3', desc: 'Submit UML sequence diagram PDF on portal', cat: 'Assignments', date: 'Dec 21', dateKey: 'week', deadlineTag: 'Upcoming', time: '11:59 PM', dur: '90 min', flex: 'Fixed', priority: 'High', rem: '7:00 PM', remActive: true, repeat: 'Once', status: 'Awaiting Materials' },
+      { id: 3, title: 'Data Structures Lab Notes', desc: 'Organize lecture slides from Week 11', cat: 'University', date: 'Dec 19', dateKey: 'today', deadlineTag: '', time: '4:00 PM', dur: '45 min', flex: 'Flexible', priority: 'Medium', rem: '3:30 PM', remActive: true, repeat: 'Weekly', status: 'Completed' },
+      { id: 4, title: 'Evening Walk & Stretching', desc: '25-minute outdoor walk around campus', cat: 'Health', date: 'Dec 19', dateKey: 'today', time: '5:30 PM', dur: '30 min', flex: 'Flexible', priority: 'Medium', rem: '5:20 PM', remActive: true, repeat: 'Daily', status: 'Pending', deadlineTag: '' },
+      { id: 5, title: 'Pick up Library Reference Book', desc: 'Database System Concepts 7th Ed.', cat: 'Personal', date: 'Dec 20', dateKey: 'tomorrow', time: '1:00 PM', dur: '20 min', flex: 'Flexible', priority: 'Low', rem: '12:30 PM', remActive: false, repeat: 'Once', status: 'Rescheduled', deadlineTag: '' },
+      { id: 6, title: 'OS Lab Worksheet 5', desc: 'Submit process scheduling trace', cat: 'Assignments', date: 'Dec 18', dateKey: 'today', time: '2:00 PM', dur: '45 min', flex: 'Fixed', priority: 'High', rem: '1:00 PM', remActive: true, repeat: 'Once', status: 'Overdue', deadlineTag: 'Overdue' }
+    ];
+tasks = TimeBot.load("tasks", []);
+
+    function setCategory(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-chip').forEach(c => {
+        c.className = 'cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md';
+      });
+      btn.className = 'cat-chip shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md';
+      renderTasks();
+    }
+
+    function filterTasks() { renderTasks(); }
+
+    function statusBadgeClass(status) {
+      if (status === 'Completed') return 'bg-success-container text-on-success-container';
+      if (status === 'Pending') return 'bg-secondary-container text-on-secondary-container';
+      if (status === 'Overdue') return 'bg-error-container text-on-error-container';
+      if (status === 'Awaiting Materials') return 'bg-warning-container text-on-warning-container';
+      return 'bg-tertiary-container text-on-tertiary-container';
+    }
+
+    function renderTasks() {
+      const q = document.getElementById('task-search').value.toLowerCase();
+      const df = document.getElementById('date-filter').value;
+      const sf = document.getElementById('sort-filter').value;
+      const container = document.getElementById('tasks-container');
+      container.innerHTML = '';
+
+      const pOrder = { High: 1, Medium: 2, Low: 3 };
+      const dOrder = { today: 1, tomorrow: 2, week: 3 };
+
+      const filtered = tasks.filter(t => {
+        const matchCat = activeCat === 'All' || t.cat === activeCat;
+        const matchDate = df === 'all' || t.dateKey === df;
+        const matchQ = t.title.toLowerCase().includes(q) || String(t.desc || '').toLowerCase().includes(q);
+        return matchCat && matchDate && matchQ;
+      }).sort((a, b) => {
+        if (sf === 'priority') return (pOrder[a.priority] || 9) - (pOrder[b.priority] || 9);
+        if (sf === 'date') return (dOrder[a.dateKey] || 9) - (dOrder[b.dateKey] || 9);
+        if (sf === 'category') return a.cat.localeCompare(b.cat);
+        return 0;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-surface-container-low rounded-xl p-6 text-center text-on-surface-variant font-body text-body-md">No tasks match your current filters.</div>`;
+        return;
+      }
+
+      filtered.forEach(t => {
+        const flexTone = t.flex === 'Fixed' ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container-low text-on-surface-variant';
+        const deadlinePill = t.status === 'Overdue'
+          ? `<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Overdue</span>`
+          : (t.deadlineTag ? `<span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">${t.deadlineTag}</span>` : '');
+        const card = document.createElement('article');
+        card.className = 'task-card bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-sm flex flex-col gap-3';
+        card.tabIndex = 0;
+        card.setAttribute('aria-label', t.title + ', select task');
+        if (selectedTaskId === t.id) {
+          card.classList.add('is-selected');
+          card.setAttribute('aria-current', 'true');
+        }
+        function selectCard() {
+          selectedTaskId = t.id;
+          container.querySelectorAll('.task-card.is-selected').forEach(other => {
+            other.classList.remove('is-selected');
+            other.removeAttribute('aria-current');
+          });
+          card.classList.add('is-selected');
+          card.setAttribute('aria-current', 'true');
+        }
+        card.addEventListener('click', event => {
+          if (!event.target.closest('button, a')) selectCard();
+        });
+        card.addEventListener('keydown', event => {
+          if (event.target === card && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            selectCard();
+          }
+        });
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-container font-label text-label-sm">${t.cat}</span>
+                <span class="px-2 py-0.5 rounded-full font-label text-label-sm ${flexTone}">${t.flex}</span>
+                <span class="font-label text-label-sm text-on-surface-variant">${t.priority}</span>
+                ${deadlinePill}
+              </div>
+              <h2 class="font-headline text-title-md text-on-surface mt-1">${TimeBot.escape(t.title)}</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">${TimeBot.escape(t.desc)}</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">
+            <span>Due: ${t.date} • ${t.time}</span>
+            <span>${t.dur}</span>
+            <span>Reminder: ${t.remActive ? t.rem + ' (On)' : 'Off'}</span>
+            <span>${t.repeat}</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-outline-variant">
+            <span class="px-2.5 py-1 rounded-full font-label text-label-sm ${statusBadgeClass(t.status)}">${t.status}</span>
+            <select onchange="updateStatus(${t.id}, this.value)" aria-label="Change task status" class="rounded-full bg-surface-container-low border border-outline-variant px-3 py-1 font-label text-label-sm text-on-surface">
+              <option ${t.status === 'Completed' ? 'selected' : ''}>Completed</option>
+              <option ${t.status === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option ${t.status === 'Overdue' ? 'selected' : ''}>Overdue</option>
+              <option ${t.status === 'Rescheduled' ? 'selected' : ''}>Rescheduled</option>
+              <option ${t.status === 'Awaiting Materials' ? 'selected' : ''}>Awaiting Materials</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2 font-label text-label-sm text-center">
+            <button type="button" onclick="editTask(${t.id})" class="rounded-full bg-secondary-container px-3 py-2">Edit task</button>
+            <button type="button" onclick="deleteTask(${t.id})" class="rounded-full bg-secondary-container px-3 py-2">Delete task</button>
+            <a href="/planner?task=${t.id}" class="rounded-full bg-secondary-container px-3 py-2">View in schedule</a>
+            <a href="/reminders?task=${t.id}" class="rounded-full bg-secondary-container px-3 py-2">Manage alarm</a>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    let originalTaskAlarm = null;
+    function refreshTasks() {
+      const state = timeBotRequest("GET", "/api/state");
+      tasks = state.tasks || [];
+      TimeBotState.tasks = tasks;
+      renderTasks();
+    }
+    function taskRequest(method, path, data) {
+      try {
+        timeBotRequest(method, path, data);
+        refreshTasks();
+        return true;
+      } catch (error) {
+        window.alert(error.message);
+        return false;
+      }
+    }
+    function updateStatus(id, val) {
+      selectedTaskId = id;
+      taskRequest("PATCH", "/api/tasks/" + id, {status: val});
+    }
+
+    function deleteTask(id) {
+      if (window.confirm("Delete this task and its alarm?"))
+        taskRequest("DELETE", "/api/calendar/task/" + id);
+    }
+
+    function openTaskModal() {
+      originalTaskAlarm = null;
+      document.getElementById('edit-task-id').value = '';
+      document.getElementById('task-modal-title').textContent = 'Add New Task';
+      document.getElementById('f-title').value = '';
+      document.getElementById('f-desc').value = '';
+      document.getElementById('f-dur').value = '90 min';
+      document.getElementById('f-rem-active').checked = false;
+      document.getElementById('f-flex').value = 'Flexible';
+      document.getElementById('task-modal').hidden = false;
+    }
+
+    function editTask(id) {
+      const t = tasks.find(x => x.id === id);
+      if (!t) return;
+      originalTaskAlarm = {rem: t.rem || '', remActive: !!t.remActive};
+      document.getElementById('edit-task-id').value = t.id;
+      document.getElementById('task-modal-title').textContent = 'Edit Task';
+      document.getElementById('f-title').value = t.title;
+      document.getElementById('f-desc').value = t.desc;
+      document.getElementById('f-cat').value = t.cat;
+      document.getElementById('f-priority').value = t.priority;
+      document.getElementById('f-date').value = t.date;
+      document.getElementById('f-time').value = t.time;
+      document.getElementById('f-dur').value = t.dur;
+      document.getElementById('f-rem').value = t.rem || '';
+      document.getElementById('f-rem-active').checked = !!t.remActive;
+      document.getElementById('f-repeat').value = t.repeat;
+      document.getElementById('f-flex').value = t.flex;
+      document.getElementById('task-modal').hidden = false;
+    }
+
+    function closeTaskModal() { document.getElementById('task-modal').hidden = true; }
+
+    function saveTask(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('edit-task-id').value;
+      const obj = {
+        id: idVal ? Number(idVal) : Date.now(),
+        title: document.getElementById('f-title').value.trim(),
+        desc: document.getElementById('f-desc').value.trim(),
+        cat: document.getElementById('f-cat').value,
+        priority: document.getElementById('f-priority').value,
+        date: document.getElementById('f-date').value,
+        dateKey: 'today',
+        time: document.getElementById('f-time').value,
+        dur: document.getElementById('f-dur').value.trim() || '60 min',
+        rem: document.getElementById('f-rem').value.trim(),
+        remActive: document.getElementById('f-rem-active').checked,
+        repeat: document.getElementById('f-repeat').value,
+        flex: document.getElementById('f-flex').value,
+        status: 'Pending'
+      };
+      if (idVal) {
+        delete obj.status;
+        delete obj.dateKey;
+        if (originalTaskAlarm && obj.rem === originalTaskAlarm.rem && obj.remActive === originalTaskAlarm.remActive) {
+          delete obj.rem;
+          delete obj.remActive;
+        }
+      }
+      if (!taskRequest(idVal ? "PATCH" : "POST", "/api/tasks" + (idVal ? "/" + idVal : ""), obj)) return;
+      closeTaskModal();
+    }
+
+    renderTasks();
+    const requestedTask = Number(new URLSearchParams(location.search).get("edit"));
+    if (requestedTask) editTask(requestedTask);
+    window.addEventListener("focus", () => {
+      if (document.getElementById("task-modal").hidden) refreshTasks();
+    });
+  </script>
+
+
+<script src="/static/js/icons.js"></script>
+<script src="/static/js/interface.js"></script>
+<script src="/static/js/workspace.js"></script>
+</body></html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome &amp; Onboarding — Time Bot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="/static/css/timebot.css">
+<link rel="stylesheet" href="/static/css/interface.css">
+<script src="/static/js/seed.js"></script>
+<script src="/static/js/state.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col justify-between px-page-margin py-gutter-lg" >
+
+    <!-- Top Brand Header -->
+    <header class="flex items-center justify-between pt-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-sm" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="8.5" stroke="#FFFFFF" stroke-width="1.8"></circle>
+            <path d="M12 7.5V12L15 13.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="17.5" cy="6.5" r="2.2" fill="#D5FADE"></circle>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Time Bot</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">AI Time Companion</span>
+        </div>
+      </div>
+      <button type="button" onclick="openAuthModal(&#39;login&#39;)" class="px-4 py-2 rounded-full text-primary hover:bg-primary-soft transition-colors duration-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Log in</span>
+      </button>
+    </header>
+
+    <!-- Hero & Interactive Onboarding Carousel -->
+    <main class="flex flex-col gap-gutter-lg my-auto py-gutter-lg">
+      <!-- Minimalist Visual Card -->
+      <section class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant shadow-sm flex flex-col items-center text-center gap-4">
+        <div id="slide-icon-wrap" class="w-16 h-16 rounded-2xl bg-primary-soft text-primary flex items-center justify-center">
+          <span id="slide-icon" class="material-symbols-outlined text-display-lg-mobile">schedule</span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span id="slide-badge" data-design-text-token="label-md" class="inline-block mx-auto px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">
+            Intelligent Routine Builder
+          </span>
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+            Make time for what matters.
+          </h1>
+          <p id="slide-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+            Tell Time Bot about your classes, assignments, meals, and rest. Our AI assistant builds a balanced daily rhythm that adapts when life changes.
+          </p>
+        </div>
+
+        <!-- Step Indicators -->
+        <div class="flex items-center gap-2 pt-2" role="tablist" aria-label="Onboarding highlights">
+          <button type="button" onclick="setSlide(0)" id="dot-0" aria-label="Slide 1: Adaptive scheduling" class="h-2 w-6 rounded-full bg-primary transition-colors duration-state-change"></button>
+          <button type="button" onclick="setSlide(1)" id="dot-1" aria-label="Slide 2: Natural AI chat" class="h-2 w-2 rounded-full bg-surface-container-highest transition-colors duration-state-change"></button>
+          <button type="button" onclick="setSlide(2)" id="dot-2" aria-label="Slide 3: Wellness balance" class="h-2 w-2 rounded-full bg-surface-container-highest transition-colors duration-state-change"></button>
+        </div>
+      </section>
+
+      <!-- 3-Pill Value Highlights -->
+      <section class="grid grid-cols-3 gap-gutter-sm">
+        <div class="bg-surface-container-low rounded-xl p-3.5 flex flex-col gap-1.5 items-start">
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">AI Chat</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Natural edits</span>
+        </div>
+        <div class="bg-secondary-container rounded-xl p-3.5 flex flex-col gap-1.5 items-start">
+          <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">event_note</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container">Study Sync</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary-container">Exams &amp; tasks</span>
+        </div>
+        <div class="bg-tertiary-container rounded-xl p-3.5 flex flex-col gap-1.5 items-start">
+          <span class="material-symbols-outlined text-title-lg text-tertiary" aria-hidden="true">spa</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-tertiary-container">Wellness</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-tertiary-container">Meals &amp; sleep</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Primary Actions -->
+    <footer class="flex flex-col gap-3 pb-2">
+      <!-- COMPONENT: button-primary -->
+      <a href="/setup" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-on-primary shadow-sm hover:opacity-90 active:scale-95 transition-opacity duration-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Get Started</span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+      </a>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="openAuthModal(&#39;signup&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-4 py-3 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign Up</span>
+        </button>
+        <button type="button" onclick="openAuthModal(&#39;login&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-4 py-3 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Log In</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" hidden class="fixed inset-0 z-50 bg-on-surface/30 flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant shadow-lg flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 id="auth-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Welcome back</h2>
+        <button type="button" onclick="closeAuthModal()" aria-label="Close modal" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form onsubmit="handleAuthSubmit(event)" class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">University or work email</span>
+          <input type="email" required value="minha.tariq@university.edu" class="w-full rounded-md bg-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</span>
+          <input type="password" required value="••••••••" class="w-full rounded-md bg-surface border border-outline-variant px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <a href="/" class="mt-2 w-full py-3 rounded-full bg-primary text-on-primary font-label text-label-lg text-center">
+          <span id="auth-submit-label" data-design-text-token="label-lg">Continue to Dashboard</span>
+        </a>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const slides = [
+      {
+        icon: 'schedule',
+        badge: 'Intelligent Routine Builder',
+        desc: 'Tell Time Bot about your classes, assignments, meals, and rest. Our AI assistant builds a balanced daily rhythm that adapts when life changes.'
+      },
+      {
+        icon: 'chat_bubble_outline',
+        badge: 'Natural AI Conversation',
+        desc: 'Simply say "I have a DBMS exam tomorrow" and Time Bot finds 3 study hours while protecting your meals, breaks, and sleep.'
+      },
+      {
+        icon: 'favorite_border',
+        badge: 'Balanced Wellness First',
+        desc: 'Gentle hydration, meal, walking, and screen-free sleep reminders keep your energy steady throughout the semester.'
+      }
+    ];
+    let currentSlide = 0;
+
+    function setSlide(idx) {
+      currentSlide = idx;
+      const s = slides[idx];
+      document.getElementById('slide-icon').textContent = s.icon;
+      document.getElementById('slide-badge').textContent = s.badge;
+      document.getElementById('slide-desc').textContent = s.desc;
+      [0, 1, 2].forEach(i => {
+        const dot = document.getElementById('dot-' + i);
+        if (i === idx) {
+          dot.className = 'h-2 w-6 rounded-full bg-primary transition-colors duration-state-change';
+        } else {
+          dot.className = 'h-2 w-2 rounded-full bg-surface-container-highest transition-colors duration-state-change';
+        }
+      });
+    }
+
+    function openAuthModal(mode) {
+      document.getElementById('auth-title').textContent = mode === 'signup' ? 'Create your Time Bot account' : 'Welcome back, Minha';
+      document.getElementById('auth-submit-label').textContent = mode === 'signup' ? 'Create Account' : 'Log In to Dashboard';
+      document.getElementById('auth-modal').hidden = false;
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').hidden = true;
+    }
+  </script>
+
+
+<script src="/static/js/icons.js"></script>
+<script src="/static/js/interface.js"></script>
+</body></html>

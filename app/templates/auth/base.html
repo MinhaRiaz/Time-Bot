@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Welcome{% endblock %} · Time Bot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/workspace.css') }}">
+</head>
+<body class="entry-page">
+  <div class="entry-shell">
+    <a class="workspace-brand" href="{{ url_for('auth.welcome') }}">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 6.5V12l4 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span>Time Bot</span>
+    </a>
+    <main class="entry-content">{% block content %}{% endblock %}</main>
+    <p class="entry-footer">Your personal workspace · Stored on this device</p>
+  </div>
+</body>
+</html>

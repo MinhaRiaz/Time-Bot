@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Planner — Time Bot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="/static/css/timebot.css">
+<link rel="stylesheet" href="/static/css/interface.css">
+<link rel="stylesheet" href="/static/css/workspace.css">
+<script src="/static/js/seed.js"></script>
+<script src="/static/js/state.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24" >
+
+    <!-- Header -->
+    <header class="px-page-margin pt-6 pb-3 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Weekly Planner</h1>
+        <p id="week-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dec 15 – Dec 21 • Balanced Week</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openActModal()" aria-label="Add activity" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+        </button>
+        <a href="/schedule/proposal" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-primary-soft text-on-primary-container font-label text-label-md">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">auto_fix_high</span>
+          <span data-design-text-token="label-md">AI Adjust</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-md">
+      <!-- Daily / Weekly View Switcher -->
+      <section class="flex items-center justify-between gap-2">
+        <div class="inline-flex p-1 rounded-full bg-surface-container-low border border-outline-variant" role="tablist" aria-label="Planner view">
+          <button type="button" id="btn-view-daily" onclick="setPlannerView(&#39;daily&#39;)" role="tab" aria-selected="true" class="px-3.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">Daily</button>
+          <button type="button" id="btn-view-weekly" onclick="setPlannerView(&#39;weekly&#39;)" role="tab" aria-selected="false" class="px-3.5 py-1 rounded-full text-on-surface-variant font-label text-label-sm">Weekly</button>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">8 activity categories</span>
+      </section>
+
+      <div class="flex items-center justify-between gap-2">
+        <button id="previous-week" type="button" class="bg-secondary-container rounded-full px-3 py-2">Previous week</button>
+        <button id="current-week" type="button" class="bg-secondary-container rounded-full px-3 py-2">This week</button>
+        <button id="next-week" type="button" class="bg-secondary-container rounded-full px-3 py-2">Next week</button>
+      </div>
+      <p id="planner-status" role="status" aria-live="polite"></p>
+      <!-- Mon-Sun Day Strip -->
+      <section id="day-strip" class="grid grid-cols-7 gap-1.5 bg-surface-container-lowest p-2 rounded-2xl border border-outline-variant shadow-sm" aria-label="Days of the week">
+        <button type="button" onclick="selectDay(&#39;Mon&#39;, this)" class="day-btn flex flex-col items-center py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low">
+          <span class="font-label text-label-sm">Mon</span>
+          <span class="font-mono text-mono-md tabular-nums">15</span>
+        </button>
+        <button type="button" onclick="selectDay(&#39;Tue&#39;, this)" class="day-btn flex flex-col items-center py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low">
+          <span class="font-label text-label-sm">Tue</span>
+          <span class="font-mono text-mono-md tabular-nums">16</span>
+        </button>
+        <button type="button" onclick="selectDay(&#39;Wed&#39;, this)" class="day-btn flex flex-col items-center py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low">
+          <span class="font-label text-label-sm">Wed</span>
+          <span class="font-mono text-mono-md tabular-nums">17</span>
+        </button>
+        <button type="button" onclick="selectDay(&#39;Thu&#39;, this)" class="day-btn flex flex-col items-center py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low">
+          <span class="font-label text-label-sm">Thu</span>
+          <span class="font-mono text-mono-md tabular-nums">18</span>
+        </button>
+        <button type="button" onclick="selectDay(&#39;Fri&#39;, this)" class="day-btn flex flex-col items-center py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low">
+          <span class="font-label text-label-sm">Fri</span>
+          <span class="font-mono text-mono-md tabular-nums">19</span>
+        </button>
+        <button type="button" onclick="selectDay(&#39;Sat&#39;, this)" class="day-btn flex flex-col items-center py-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low">
+          <span class="font-label text-label-sm">Sat</span>
+          <span class="font-mono text-mono-md tabular-nums">20</span>
+        </button>
+        <button type="button" onclick="selectDay(&#39;Sun&#39;, this)" class="day-btn flex flex-col items-center py-2 rounded-xl bg-primary text-on-primary">
+          <span class="font-label text-label-sm">Sun</span>
+          <span class="font-mono text-mono-md tabular-nums">21</span>
+        </button>
+      </section>
+
+      <!-- Special Sunday Preparation Feature -->
+      <section id="sunday-prep-card" class="bg-tertiary-container rounded-2xl p-5 border border-outline-variant flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-surface-container-lowest text-tertiary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">checklist</span>
+            </span>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-tertiary-container">Sunday Preparation checklist</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-tertiary-container">Checklist items for Monday preparation</p>
+            </div>
+          </div>
+          <button id="delete-sunday-prep" type="button" class="text-error underline">Delete checklist</button>
+        </div>
+
+        <div id="sunday-checklist" class="flex flex-col gap-2">
+          <!-- Checklist items rendered by JS -->
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <input id="missing-prep-input" type="text" placeholder="Add missing Monday task..." class="flex-1 min-w-0 rounded-full bg-surface-container-lowest border border-outline-variant px-3.5 py-2 text-body-sm text-on-surface">
+          <button type="button" onclick="addSundayTask()" class="px-4 py-2 rounded-full bg-tertiary text-on-tertiary font-label text-label-sm shrink-0">Add</button>
+        </div>
+      </section>
+
+      <button id="restore-sunday-prep" type="button" hidden class="bg-secondary-container rounded-full px-4 py-2">Add Sunday checklist</button>
+      <!-- Selected Day Timeline (Daily View) -->
+      <section id="daily-section" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 id="day-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Sunday Schedule</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Add or remove scheduled items</span>
+        </div>
+
+        <div id="day-timeline" class="flex flex-col gap-2.5">
+          <!-- Day blocks rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Full Week Overview (Weekly View) -->
+      <section id="weekly-section" hidden class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Mon – Sun Overview</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tap a day to edit</span>
+        </div>
+        <div id="weekly-grid" class="flex flex-col gap-3">
+          <!-- Weekly summary rendered by JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Add / Edit / Reschedule Activity Modal -->
+    <div id="act-modal" hidden class="fixed inset-0 z-50 bg-on-surface/30 flex items-end justify-center p-4">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant shadow-lg flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 id="act-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Add Activity</h2>
+          <button type="button" onclick="closeActModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form onsubmit="saveAct(event)" class="flex flex-col gap-3">
+          <input type="hidden" id="act-edit-idx">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Activity title</span>
+            <input id="act-title" type="text" required placeholder="e.g., DBMS Mock Practice" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Day</span>
+              <select id="act-day" class="w-full rounded-md bg-surface border border-outline-variant px-2.5 py-2 text-body-sm">
+                <option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Start time</span>
+              <input id="act-time" type="text" value="3:00 PM" class="w-full rounded-md bg-surface border border-outline-variant px-2.5 py-2 font-mono text-mono-sm">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Category</span>
+              <select id="act-tag" class="w-full rounded-md bg-surface border border-outline-variant px-2.5 py-2 text-body-sm">
+                <option>University</option>
+                <option>Study</option>
+                <option>Assignments</option>
+                <option>Personal</option>
+                <option>Meals</option>
+                <option>Exercise</option><option>Health</option><option>Other</option>
+                <option>Breaks</option>
+                <option>Sleep</option>
+              </select>
+            </label>
+          </div>
+          <button id="delete-activity" type="button" hidden class="text-error underline">Delete activity</button>
+          <button type="submit" class="mt-1 w-full py-3 rounded-full bg-primary text-on-primary font-label text-label-lg">Save Activity</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Shared Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5 h-nav-height items-center px-2">
+        <a href="/dashboard" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="/planner" aria-current="page" class="flex flex-col items-center justify-center gap-1 text-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Schedule</span>
+        </a>
+        <a href="/tasks" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Tasks</span>
+        </a>
+        <a href="/chat" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Chat</span>
+        </a>
+        <a href="/profile" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script src="/static/js/planner.js"></script>
+
+
+<script src="/static/js/icons.js"></script>
+<script src="/static/js/interface.js"></script>
+<script src="/static/js/workspace.js"></script>
+</body></html>

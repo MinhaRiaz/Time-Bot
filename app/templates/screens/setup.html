@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Routine Setup — Time Bot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="/static/css/timebot.css">
+<link rel="stylesheet" href="/static/css/interface.css">
+<link rel="stylesheet" href="/static/css/workspace.css">
+<script src="/static/js/seed.js"></script>
+<script src="/static/js/state.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col px-page-margin pb-8" >
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface py-4 flex items-center justify-between gap-3 border-b border-outline-variant">
+      <a href="/welcome" aria-label="Back to Welcome" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col items-center">
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Personalize Routine</h1>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Step 1 of 1 • Takes 1 min</span>
+      </div>
+      <a href="/dashboard" class="px-3 py-1.5 rounded-full text-primary hover:bg-primary-soft">
+        <span data-design-text-token="label-md" class="font-label text-label-md">Skip</span>
+      </a>
+    </header>
+
+    <main class="flex flex-col gap-gutter-md pt-5">
+      <!-- Intro Banner -->
+      <section class="bg-primary-soft rounded-xl p-4 flex items-start gap-3">
+        <span class="material-symbols-outlined text-title-lg text-on-primary-container mt-0.5" aria-hidden="true">auto_awesome</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container">
+          Share your daily rhythm so Time Bot can protect your meals, sleep, and study focus automatically.
+        </p>
+      </section>
+
+      <form id="routine-form" onsubmit="generateRoutine(event)" class="flex flex-col gap-gutter-md">
+        <!-- Basic Identity -->
+        <section class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant shadow-sm flex flex-col gap-4">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">About You</h2>
+
+          <div class="grid grid-cols-3 gap-3">
+            <label class="col-span-2 flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Name</span>
+              <input type="text" required placeholder="Your name" autocomplete="name" class="w-full rounded-md bg-surface border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Age (opt.)</span>
+              <input type="number" value="21" min="14" max="99" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2.5 text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Occupation</span>
+            <div class="grid grid-cols-3 gap-2" role="group" aria-label="Occupation">
+              <button type="button" onclick="selectOccupation(this)" class="occ-btn px-3 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Student</button>
+              <button type="button" onclick="selectOccupation(this)" class="occ-btn px-3 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md">Professional</button>
+              <button type="button" onclick="selectOccupation(this)" class="occ-btn px-3 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md">Other</button>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">University or workplace timings</span>
+            <input type="text" value="Mon–Fri, 9:00 AM – 2:30 PM" class="w-full rounded-md bg-surface border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </section>
+
+        <!-- Sleep & Study Hours -->
+        <section class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant shadow-sm flex flex-col gap-4">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Daily Rhythm</h2>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Wake-up time</span>
+              <input type="time" value="07:00" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2.5 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Sleep time</span>
+              <input type="time" value="22:30" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2.5 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Preferred study / work hours</span>
+            <select class="w-full rounded-md bg-surface border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option>Afternoon &amp; Evening (4:00 PM – 9:00 PM)</option>
+              <option>Early Morning (7:30 AM – 11:00 AM)</option>
+              <option>Flexible Balanced Blocks</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Meal preferences</span>
+            <input type="text" value="Breakfast 8:00 AM, Lunch 1:30 PM, Dinner 8:00 PM" class="w-full rounded-md bg-surface border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Exercise preferences</span>
+            <input type="text" value="25 min evening walk &amp; light stretching" class="w-full rounded-md bg-surface border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </section>
+
+        <!-- Daily & Custom Activities -->
+        <section class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant shadow-sm flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Daily Activities &amp; Goals</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tap to toggle</span>
+          </div>
+
+          <div id="activities-list" class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 pl-3.5 pr-2 py-1.5 rounded-full bg-secondary-container text-on-secondary-container">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Programming Practice</span>
+              <button type="button" onclick="this.parentElement.remove()" aria-label="Remove Programming Practice" class="w-5 h-5 rounded-full inline-flex items-center justify-center hover:bg-surface-container-lowest">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+              </button>
+            </span>
+            <span class="inline-flex items-center gap-1.5 pl-3.5 pr-2 py-1.5 rounded-full bg-secondary-container text-on-secondary-container">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Evening Walk</span>
+              <button type="button" onclick="this.parentElement.remove()" aria-label="Remove Evening Walk" class="w-5 h-5 rounded-full inline-flex items-center justify-center hover:bg-surface-container-lowest">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+              </button>
+            </span>
+            <span class="inline-flex items-center gap-1.5 pl-3.5 pr-2 py-1.5 rounded-full bg-tertiary-container text-on-tertiary-container">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Reading 20 min</span>
+              <button type="button" onclick="this.parentElement.remove()" aria-label="Remove Reading 20 min" class="w-5 h-5 rounded-full inline-flex items-center justify-center hover:bg-surface-container-lowest">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+              </button>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input id="custom-activity-input" type="text" placeholder="Add custom activity (e.g., Guitar)" class="min-w-0 flex-1 rounded-full bg-surface border border-outline-variant px-4 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            <button type="button" onclick="addCustomActivity()" class="shrink-0 px-4 py-2 rounded-full bg-primary-soft text-on-primary-container font-label text-label-md hover:bg-primary-container">
+              <span data-design-text-token="label-md">Add</span>
+            </button>
+          </div>
+
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Personal goals</span>
+            <textarea rows="2" class="w-full rounded-md bg-surface border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">Maintain 3.8+ GPA, practice coding daily, and sleep before 10:30 PM.</textarea>
+          </label>
+        </section>
+
+        <!-- Submit -->
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-on-primary shadow-sm hover:opacity-90 active:scale-95 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Generate My Daily Routine</span>
+        </button>
+      </form>
+
+      <!-- Generated Routine Preview Toast/Card -->
+      <section id="routine-preview" hidden class="bg-success-container rounded-xl p-4 border border-outline-variant flex flex-col gap-3">
+        <div class="flex items-center gap-2 text-on-success-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md">Personalized Routine Ready!</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-success-container">
+          Time Bot balanced your 9:00 AM classes, 3 meals, 5:00 PM coding, and 10:30 PM wind-down.
+        </p>
+        <a href="/dashboard" class="w-full py-2.5 rounded-full bg-primary text-on-primary text-center font-label text-label-lg">
+          <span data-design-text-token="label-lg">Open Dashboard</span>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function selectOccupation(btn) {
+      document.querySelectorAll('.occ-btn').forEach(b => {
+        b.className = 'occ-btn px-3 py-2 rounded-full bg-surface-container-low text-on-surface font-label text-label-md';
+      });
+      btn.className = 'occ-btn px-3 py-2 rounded-full bg-primary text-on-primary font-label text-label-md';
+    }
+
+    function addCustomActivity() {
+      const input = document.getElementById('custom-activity-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const chip = document.createElement('span');
+      chip.className = 'inline-flex items-center gap-1.5 pl-3.5 pr-2 py-1.5 rounded-full bg-secondary-container text-on-secondary-container';
+      chip.innerHTML = `<span data-design-text-token="label-md" class="font-label text-label-md">${TimeBot.escape(val)}</span><button type="button" onclick="this.parentElement.remove()" aria-label="Remove ${TimeBot.escape(val)}" class="w-5 h-5 rounded-full inline-flex items-center justify-center hover:bg-surface-container-lowest"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>`;
+      document.getElementById('activities-list').appendChild(chip);
+      input.value = '';
+    }
+
+    function generateRoutine(e) {
+      e.preventDefault();
+      const preview = document.getElementById('routine-preview');
+      preview.hidden = false;
+      preview.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+
+<script src="/static/js/icons.js"></script>
+<script src="/static/js/interface.js"></script>
+<script src="/static/js/workspace.js"></script>
+</body></html>

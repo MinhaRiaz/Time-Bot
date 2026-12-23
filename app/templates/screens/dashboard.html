@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Dashboard — Time Bot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="/static/css/timebot.css">
+<link rel="stylesheet" href="/static/css/interface.css">
+<link rel="stylesheet" href="/static/css/workspace.css">
+<script src="/static/js/seed.js"></script>
+<script src="/static/js/state.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24" >
+
+    <!-- Top Greeting Header -->
+    <header class="px-page-margin pt-6 pb-4 flex items-center justify-between gap-3">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Saturday, Dec 19</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Good Morning!</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="/reminders" aria-label="Notifications and reminders" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        </a>
+        <a href="/profile" aria-label="Your profile" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-label-lg">
+          TB
+        </a>
+      </div>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-md">
+      <!-- Today's Progress Overview -->
+      <section class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant shadow-sm flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Today&#39;s Progress</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Balanced study &amp; wellness day</p>
+          </div>
+          <span id="progress-badge" data-design-text-token="mono-md" class="px-3 py-1 rounded-full bg-primary-soft text-on-primary-container font-mono text-mono-md tabular-nums">{{ (completed * 100 / total)|round|int if total else 0 }}%</span>
+        </div>
+
+        <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+          <div id="progress-bar" class="h-full rounded-full bg-primary transition-all duration-surface-enter" role="progressbar" aria-label="Today completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ (completed * 100 / total)|round|int if total else 0 }}" style="width: {{ (completed * 100 / total)|round|int if total else 0 }}%;"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="completed-filter" aria-pressed="false" class="bg-surface-container-low rounded-lg p-3 flex flex-col gap-2 text-left">
+            <span class="font-headline text-title-lg"><span id="completed-count">{{ completed }}</span> Completed</span>
+            <span class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><span id="completed-bar" class="block h-full bg-primary rounded-full" style="width:{{ (completed * 100 / total)|round|int if total else 0 }}%"></span></span>
+          </button>
+          <button type="button" id="pending-filter" aria-pressed="false" class="bg-surface-container-low rounded-lg p-3 flex flex-col gap-2 text-left">
+            <span class="font-headline text-title-lg"><span id="pending-count">{{ total - completed }}</span> Pending</span>
+            <span class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><span id="pending-bar" class="block h-full bg-secondary rounded-full" style="width:{{ ((total - completed) * 100 / total)|round|int if total else 0 }}%"></span></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Today's Schedule Preview -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Today&#39;s Schedule</h2>
+          <a href="/planner" class="text-primary font-label text-label-md">View Week</a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="today-filter-label" role="status"></span>
+        </div>
+        <p id="today-status" role="status" aria-live="polite"></p>
+        <button id="today-retry" type="button" hidden class="bg-secondary-container rounded-full px-4 py-2">Retry loading</button>
+        <div id="dashboard-schedule-list" class="flex flex-col gap-2.5">
+          {% for item in initial_items %}
+          <a href="{{ '/tasks' if item.kind == 'task' else '/planner' }}" class="bg-surface-container-lowest rounded-lg p-3.5 border border-outline-variant">
+            <strong>{{ item.title }}</strong>
+            <span>{{ item.time or '' }} ? {{ 'Completed' if item.done else 'Pending' }}</span>
+          </a>
+          {% else %}
+          <p class="bg-surface-container-low rounded-xl p-4">No tasks or activities planned for today. <a class="text-primary underline" href="/tasks">Open Tasks</a></p>
+          {% endfor %}
+        </div>
+        <noscript>Enable JavaScript to update completion here. Your saved schedule is shown above.</noscript>
+      </section>
+
+      
+    </main>
+
+    <!-- Shared Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5 h-nav-height items-center px-2">
+        <a href="/dashboard" aria-current="page" class="flex flex-col items-center justify-center gap-1 text-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="/planner" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Schedule</span>
+        </a>
+        <a href="/tasks" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Tasks</span>
+        </a>
+        <a href="/chat" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Chat</span>
+        </a>
+        <a href="/profile" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script src="/static/js/today.js"></script>
+
+
+<script src="/static/js/icons.js"></script>
+<script src="/static/js/interface.js"></script>
+<script src="/static/js/workspace.js"></script>
+</body></html>

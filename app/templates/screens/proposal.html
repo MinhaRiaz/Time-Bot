@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Adaptive Scheduling — Time Bot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="/static/css/timebot.css">
+<link rel="stylesheet" href="/static/css/interface.css">
+<link rel="stylesheet" href="/static/css/workspace.css">
+<script src="/static/js/seed.js"></script>
+<script src="/static/js/state.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24" >
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface px-page-margin py-4 border-b border-outline-variant flex items-center justify-between gap-3">
+      <a href="/chat" aria-label="Back to AI Chat" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col items-center">
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">AI Adaptive Schedule</h1>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Approval Required</span>
+      </div>
+      <span class="w-10 h-10 rounded-full bg-tertiary-container text-tertiary flex items-center justify-center" aria-hidden="true">
+        <span class="material-symbols-outlined text-title-lg">psychology</span>
+      </span>
+    </header>
+
+    <main class="px-page-margin pt-4 flex flex-col gap-gutter-md">
+      <!-- Scenario Selector -->
+      <section class="flex items-center gap-2 overflow-x-auto pb-1" aria-label="Adaptive scenarios">
+        <button type="button" onclick="loadScenario(&#39;exam&#39;, this)" class="scen-btn shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">DBMS Exam Tomorrow</button>
+        <button type="button" onclick="loadScenario(&#39;project&#39;, this)" class="scen-btn shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">New Group Project</button>
+        <button type="button" onclick="loadScenario(&#39;rest&#39;, this)" class="scen-btn shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Feeling Tired</button>
+      </section>
+
+      <!-- 3-Part Architecture Pipeline -->
+      <section class="bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant shadow-sm flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">How This Schedule Was Built</h2>
+          <a href="/expert" class="font-label text-label-sm text-primary">Inspect Rule Engine →</a>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-secondary-container rounded-xl p-2.5 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-secondary-container">1. AI Assistant</span>
+            <span class="font-body text-body-sm text-on-secondary-container">Parsed exam &amp; 3h need</span>
+          </div>
+          <div class="bg-tertiary-container rounded-xl p-2.5 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-tertiary-container">2. Expert System</span>
+            <span class="font-body text-body-sm text-on-tertiary-container">Evaluated 4 IF–THEN rules</span>
+          </div>
+          <div class="bg-primary-soft rounded-xl p-2.5 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-primary-container">3. Solver Engine</span>
+            <span class="font-body text-body-sm text-on-primary-container">Placed slots &amp; breaks</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Was This Change Suggested? -->
+      <section class="bg-tertiary-container rounded-2xl p-4 border border-outline-variant flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2 text-on-tertiary-container">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rule</span>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-balance">Why was this change suggested?</h2>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-tertiary font-label text-label-sm shrink-0">Explained</span>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl p-3 flex flex-col gap-1.5 font-body text-body-sm text-on-surface">
+          <div><strong class="text-on-surface">Activated Rules:</strong> <span id="scen-rules" class="font-mono text-mono-sm text-primary">R-01, R-02, R-03, R-04</span></div>
+          <div><strong class="text-on-surface">Constraints:</strong> <span id="scen-constraints" class="text-on-surface-variant">Max 90m continuous study; Dinner &amp; Sleep protected</span></div>
+          <div><strong class="text-on-surface">Available Slot:</strong> <span id="scen-slot" class="text-on-surface-variant">4:00 PM – 8:00 PM (with 30m break)</span></div>
+          <div><strong class="text-on-surface">Impact:</strong> <span id="scen-impact" class="text-on-surface-variant">2 flexible tasks deferred to Sunday; 0 fixed tasks moved</span></div>
+        </div>
+      </section>
+
+      <!-- Scheduling Conflict Banner -->
+      <section class="bg-warning-container rounded-xl p-3.5 flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-title-lg text-on-warning-container shrink-0" aria-hidden="true">warning</span>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container">Detected Scheduling Conflict</span>
+          <span id="scen-conflict" data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-container">5:00 PM Coding Practice overlapped with 3h exam prep</span>
+        </div>
+      </section>
+
+      <!-- Visual Legend (5 States) -->
+      <section class="flex flex-wrap items-center gap-1.5" aria-label="Schedule status legend">
+        <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Protected Fixed</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-container font-label text-label-sm">Newly Added</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Rescheduled</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Unchanged</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Removed</span>
+      </section>
+
+      <!-- Original vs Proposed Schedule Comparison -->
+      <section class="bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant shadow-sm flex flex-col gap-4">
+        <div>
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant mb-2">Original Schedule</h3>
+          <div id="orig-list" class="flex flex-col gap-2">
+            <!-- JS populated -->
+          </div>
+        </div>
+
+        <div class="h-px bg-outline-variant"></div>
+
+        <div>
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-primary mb-2">Proposed Schedule</h3>
+          <div id="new-list" class="flex flex-col gap-2">
+            <!-- JS populated -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Safety Note -->
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-center">
+        Time Bot never applies schedule changes without your explicit approval.
+      </p>
+
+      <!-- Approval Action Bar -->
+      <section id="adaptive-actions" class="grid grid-cols-3 gap-2.5">
+        <button type="button" onclick="applyDecision(&#39;accept&#39;)" class="py-3 rounded-full bg-primary text-on-primary font-label text-label-md">Accept</button>
+        <button type="button" onclick="applyDecision(&#39;edit&#39;)" class="py-3 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Edit</button>
+        <button type="button" onclick="applyDecision(&#39;reject&#39;)" class="py-3 rounded-full bg-error-container text-on-error-container font-label text-label-md">Reject</button>
+      </section>
+      <div id="adaptive-status" hidden class="bg-primary-soft text-on-primary-container rounded-xl p-4 text-center font-label text-label-md"></div>
+    </main>
+
+    <!-- Shared Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5 h-nav-height items-center px-2">
+        <a href="/dashboard" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="/planner" aria-current="page" class="flex flex-col items-center justify-center gap-1 text-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Schedule</span>
+        </a>
+        <a href="/tasks" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Tasks</span>
+        </a>
+        <a href="/chat" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Chat</span>
+        </a>
+        <a href="/profile" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const stateClasses = {
+      fixed: { row: 'bg-secondary-container', badge: 'bg-surface-container-lowest text-on-secondary-container', label: 'Protected Fixed' },
+      added: { row: 'bg-primary-soft', badge: 'bg-surface-container-lowest text-primary', label: 'Newly Added' },
+      rescheduled: { row: 'bg-warning-container', badge: 'bg-surface-container-lowest text-on-warning-container', label: 'Rescheduled' },
+      unchanged: { row: 'bg-surface-container-low', badge: 'bg-surface-container-lowest text-on-surface-variant', label: 'Unchanged' },
+      removed: { row: 'bg-error-container', badge: 'bg-surface-container-lowest text-on-error-container', label: 'Removed' }
+    };
+
+    const scenarios = {
+      exam: {
+        rules: 'R-01, R-02, R-03, R-04',
+        constraints: 'Max 90m continuous study; Dinner & Sleep protected',
+        slot: '4:00 PM – 8:00 PM (with 30m break)',
+        impact: '2 flexible tasks deferred to Sunday; 0 fixed tasks moved',
+        conflict: '5:00 PM Coding Practice overlapped with 3h exam prep',
+        orig: [
+          { time: '4:00 PM', title: 'DS Lab Review', state: 'unchanged' },
+          { time: '5:00 PM', title: 'Programming Practice', state: 'rescheduled' },
+          { time: '8:00 PM', title: 'Dinner', state: 'fixed' }
+        ],
+        next: [
+          { time: '4:00 PM', prev: 'New', title: 'DBMS Exam Prep (Block 1)', state: 'added', reason: 'R-01: Exam tomorrow priority' },
+          { time: '5:30 PM', prev: 'New', title: 'Walk & Hydration Break', state: 'added', reason: 'R-03: Break after 90m study' },
+          { time: '6:30 PM', prev: 'New', title: 'DBMS Exam Prep (Block 2)', state: 'added', reason: 'R-01: Complete 3h prep target' },
+          { time: '8:00 PM', prev: '8:00 PM', title: 'Dinner', state: 'fixed', reason: 'R-04: Protected fixed meal' },
+          { time: 'Sun 5:00 PM', prev: 'Today 5:00 PM', title: 'Programming Practice', state: 'rescheduled', reason: 'R-02: Flexible task moved' }
+        ]
+      },
+      project: {
+        rules: 'R-02, R-03, R-05',
+        constraints: 'Avoid overloading exam eve; preserve rest',
+        slot: 'Sunday 2:00 PM – 3:30 PM',
+        impact: 'Used open Sunday buffer; no existing tasks displaced',
+        conflict: 'Saturday afternoon study was already at capacity',
+        orig: [
+          { time: '2:00 PM', title: 'Free Afternoon Buffer', state: 'unchanged' }
+        ],
+        next: [
+          { time: '2:00 PM', prev: 'New', title: 'SE Project Kickoff', state: 'added', reason: 'R-05: Upcoming milestone' },
+          { time: '3:30 PM', prev: 'New', title: 'Stretch & Tea Break', state: 'added', reason: 'R-03: 90m recovery break' }
+        ]
+      },
+      rest: {
+        rules: 'R-02, R-04',
+        constraints: 'Protect 10:30 PM sleep; reduce late cognitive load',
+        slot: '9:00 PM – 10:30 PM Recovery',
+        impact: 'Optional late review removed per user fatigue note',
+        conflict: 'Late evening study risks sleep debt',
+        orig: [
+          { time: '7:30 PM', title: 'Heavy Algorithm Practice', state: 'rescheduled' },
+          { time: '9:00 PM', title: 'Optional Screen Review', state: 'removed' }
+        ],
+        next: [
+          { time: '7:30 PM', prev: '7:30 PM', title: 'Light Flashcard Review (30m)', state: 'rescheduled', reason: 'R-02: Reduced intensity' },
+          { time: '9:00 PM', prev: '9:00 PM', title: 'Optional Screen Review', state: 'removed', reason: 'User requested rest' },
+          { time: '9:15 PM', prev: 'New', title: 'Screen-Free Wind-Down', state: 'added', reason: 'R-04: Protect sleep window' }
+        ]
+      }
+    };
+
+    function loadScenario(key, btn) {
+      if (btn) {
+        document.querySelectorAll('.scen-btn').forEach(b => {
+          b.className = 'scen-btn shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md';
+        });
+        btn.className = 'scen-btn shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md';
+      }
+      const s = scenarios[key];
+      document.getElementById('scen-rules').textContent = s.rules;
+      document.getElementById('scen-constraints').textContent = s.constraints;
+      document.getElementById('scen-slot').textContent = s.slot;
+      document.getElementById('scen-impact').textContent = s.impact;
+      document.getElementById('scen-conflict').textContent = s.conflict;
+      document.getElementById('adaptive-status').hidden = true;
+
+      document.getElementById('orig-list').innerHTML = s.orig.map(i => {
+        const st = stateClasses[i.state] || stateClasses.unchanged;
+        return `
+          <div class="rounded-lg ${st.row} px-3 py-2 flex items-center justify-between gap-2">
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums min-w-0 truncate">${i.time} • <span class="font-body ${i.state === 'removed' ? 'line-through' : ''}">${i.title}</span></span>
+            <span class="px-2 py-0.5 rounded-full ${st.badge} font-label text-label-sm shrink-0">${st.label}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('new-list').innerHTML = s.next.map(i => {
+        const st = stateClasses[i.state] || stateClasses.unchanged;
+        const timeInfo = i.prev !== i.time && i.prev !== 'New' ? `${i.prev} → ${i.time}` : i.time;
+        return `
+          <div class="rounded-xl ${st.row} px-3 py-2.5 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums min-w-0 truncate">${timeInfo} • <span class="font-body font-medium ${i.state === 'removed' ? 'line-through' : ''}">${i.title}</span></span>
+              <span class="px-2 py-0.5 rounded-full ${st.badge} font-label text-label-sm shrink-0">${st.label}</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant">${i.reason}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function applyDecision(type) {
+      const box = document.getElementById('adaptive-status');
+      box.hidden = false;
+      if (type === 'accept') box.textContent = 'Schedule updated! Your reminders and weekly planner are synced.';
+      else if (type === 'edit') box.textContent = 'Opening slot editor — adjust any time block in your Weekly Planner.';
+      else box.textContent = 'Suggestion rejected. Your original schedule was kept untouched.';
+    }
+
+    loadScenario('exam', null);
+  </script>
+
+
+<script src="/static/js/icons.js"></script>
+<script src="/static/js/interface.js"></script>
+<script src="/static/js/workspace.js"></script>
+</body></html>

@@ -1,0 +1,24 @@
+{% extends "auth/base.html" %}
+{% block title %}{{ 'Log in' if mode == 'login' else 'Create account' }}{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <a class="back-link" href="{{ url_for('auth.welcome') }}">← Welcome</a>
+  <span class="eyebrow">LOCAL ACCOUNT</span>
+  <h1>{{ 'Welcome back' if mode == 'login' else 'Create your account' }}</h1>
+  <p>{{ 'Log in to open your Time Bot workspace.' if mode == 'login' else 'Set up access to this device’s Time Bot workspace.' }}</p>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" class="auth-form">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if mode == 'signup' %}
+    <label>Your name<input name="name" required maxlength="120" autocomplete="name" value="{{ request.form.get('name', '') }}"></label>
+    {% if config.get('SIGNUP_TOKEN') %}<label>Setup code<input type="password" name="signup_token" required autocomplete="off"></label>{% endif %}
+    {% endif %}
+    <label>Email<input type="email" name="email" required maxlength="254" autocomplete="{{ 'username' if mode == 'login' else 'email' }}" value="{{ request.form.get('email', '') }}"></label>
+    <label>Password<input type="password" name="password" required {% if mode == 'signup' %}minlength="8"{% endif %} autocomplete="{{ 'current-password' if mode == 'login' else 'new-password' }}"></label>
+    {% if mode == 'signup' %}<small>Use at least 8 characters.</small>{% endif %}
+    {% if mode == 'login' %}<label class="remember-option"><input type="checkbox" name="remember" value="yes"> Keep me signed in on this device</label>{% endif %}
+    <button class="primary-action" type="submit">{{ 'Log in' if mode == 'login' else 'Create account' }} <span aria-hidden="true">→</span></button>
+  </form>
+  {% if mode == 'login' %}<p class="auth-switch">First time here? <a href="{{ url_for('auth.signup') }}">Create an account</a></p>{% else %}<p class="auth-switch">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>{% endif %}
+</section>
+{% endblock %}

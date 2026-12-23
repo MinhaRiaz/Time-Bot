@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chat Assistant — Time Bot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="/static/css/timebot.css">
+<link rel="stylesheet" href="/static/css/interface.css">
+<link rel="stylesheet" href="/static/css/workspace.css">
+<script src="/static/js/seed.js"></script>
+<script src="/static/js/state.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-40" >
+
+    <!-- Top Assistant Header -->
+    <header class="sticky top-0 z-20 bg-surface px-page-margin py-4 border-b border-outline-variant flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smart_toy</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Time Bot AI</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">NLP + Expert System Active</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <a href="/expert" class="px-3 py-1.5 rounded-full bg-primary-soft text-on-primary-container font-label text-label-sm">
+          Expert Rules
+        </a>
+        <a href="/schedule/proposal" class="px-3 py-1.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+          Adaptive
+        </a>
+      </div>
+    </header>
+
+    <div class="px-page-margin pt-3 flex justify-end">
+      <button type="button" onclick="clearConversation()" class="rounded-full bg-surface-container-low px-3 py-2">Clear conversation</button>
+    </div>
+    <main id="chat-thread" class="px-page-margin pt-4 flex flex-col gap-3" aria-live="polite">
+      <div class="self-start max-w-[85%] bg-surface-container-lowest rounded-2xl p-3.5 border border-outline-variant shadow-sm">
+        Tell me what is bothering you or what you need help with. I can suggest next steps and help you make time for them.
+      </div>
+    </main>
+
+    <!-- Quick Commands + Chat Input Dock (above bottom nav) -->
+    <div class="fixed bottom-nav-height left-0 right-0 z-20 bg-surface border-t border-outline-variant">
+      <div class="max-w-md mx-auto px-page-margin py-2.5 flex flex-col gap-2">
+        <div class="flex items-center gap-2 overflow-x-auto pb-0.5">
+          <button type="button" onclick="sendPreset(&#39;Plan my day&#39;)" class="shrink-0 px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface">Plan my day</button>
+          <button type="button" onclick="sendPreset(&#39;Add a new assignment&#39;)" class="shrink-0 px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface">Add a new assignment</button>
+          <button type="button" onclick="sendPreset(&#39;Reschedule a missed task&#39;)" class="shrink-0 px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface">Reschedule a missed task</button>
+          <button type="button" onclick="sendPreset(&#39;Find free study time&#39;)" class="shrink-0 px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface">Find free study time</button>
+          <button type="button" onclick="sendPreset(&#39;Show tomorrow\&#39;s schedule&#39;)" class="shrink-0 px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface">Show tomorrow&#39;s schedule</button>
+          <button type="button" onclick="sendPreset(&#39;Create a weekly study plan&#39;)" class="shrink-0 px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface">Create a weekly study plan</button>
+        </div>
+        <form onsubmit="sendMessage(event)" class="flex items-center gap-2">
+          <input id="chat-input" type="text" placeholder="Describe an issue or ask for a plan..." class="flex-1 rounded-full bg-surface-container-lowest border border-outline-variant px-4 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          <button type="submit" aria-label="Send message" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Shared Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5 h-nav-height items-center px-2">
+        <a href="/dashboard" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="/planner" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Schedule</span>
+        </a>
+        <a href="/tasks" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Tasks</span>
+        </a>
+        <a href="/chat" aria-current="page" class="flex flex-col items-center justify-center gap-1 text-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Chat</span>
+        </a>
+        <a href="/profile" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script src="/static/js/chat.js"></script>
+
+
+<script src="/static/js/icons.js"></script>
+<script src="/static/js/interface.js"></script>
+<script src="/static/js/workspace.js"></script>
+</body></html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expert System — Time Bot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="/static/css/timebot.css">
+<link rel="stylesheet" href="/static/css/interface.css">
+<link rel="stylesheet" href="/static/css/workspace.css">
+<script src="/static/js/seed.js"></script>
+<script src="/static/js/state.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24" >
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface px-page-margin py-4 border-b border-outline-variant flex items-center justify-between gap-3">
+      <a href="/chat" aria-label="Back to AI Chat" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col items-center">
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Expert System</h1>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Rule-Based Reasoning Engine</span>
+      </div>
+      <a href="/schedule/proposal" aria-label="Open Adaptive Scheduling" class="w-10 h-10 rounded-full bg-tertiary-container text-tertiary flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+      </a>
+    </header>
+
+    <main class="px-page-margin pt-4 flex flex-col gap-gutter-md">
+      <!-- C. Inference Engine -->
+      <section class="bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-primary-soft text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">memory</span>
+            </span>
+            <div class="min-w-0">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Inference Engine</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Forward-chaining rule evaluator</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Evaluation Complete</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-surface-container-low rounded-xl p-2.5 flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">Total Rules</span>
+            <span class="font-mono text-title-md text-on-surface tabular-nums">14</span>
+          </div>
+          <div class="bg-surface-container-low rounded-xl p-2.5 flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">Activated</span>
+            <span class="font-mono text-title-md text-primary tabular-nums">4</span>
+          </div>
+          <div class="bg-surface-container-low rounded-xl p-2.5 flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">Pending / Inactive</span>
+            <span class="font-mono text-title-md text-on-surface-variant tabular-nums">10</span>
+          </div>
+          <div class="bg-warning-container rounded-xl p-2.5 flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-warning-container">Conflicts</span>
+            <span class="font-mono text-title-md text-on-warning-container tabular-nums">1</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- A. Knowledge Base -->
+      <section class="bg-secondary-container rounded-2xl p-4 border border-outline-variant flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="material-symbols-outlined text-title-lg text-on-secondary-container shrink-0" aria-hidden="true">database</span>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-secondary-container truncate">Knowledge Base</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container shrink-0">5 Fact Groups</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-surface-container-lowest rounded-xl p-3 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant">Fixed Commitments</span>
+            <span class="font-body text-body-sm text-on-surface">Classes, 3 Meals, Sleep (10:30 PM)</span>
+          </div>
+          <div class="bg-surface-container-lowest rounded-xl p-3 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant">Flexible Activities</span>
+            <span class="font-body text-body-sm text-on-surface">Coding Practice, Casual Reading</span>
+          </div>
+          <div class="bg-surface-container-lowest rounded-xl p-3 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant">Deadlines</span>
+            <span class="font-body text-body-sm text-on-surface">DBMS Exam (Tomorrow), SE Assign. 3</span>
+          </div>
+          <div class="bg-surface-container-lowest rounded-xl p-3 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant">User Preferences</span>
+            <span class="font-body text-body-sm text-on-surface">Evening study, 25m campus walk</span>
+          </div>
+          <div class="col-span-2 bg-surface-container-lowest rounded-xl p-3 flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant">Scheduling Constraints</span>
+            <span class="font-body text-body-sm text-on-surface">Max 90m continuous study; never overlap meals or sleep windows</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. Rule Base (IF-THEN Rules) -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Rule Base (IF–THEN)</h2>
+          <div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-full border border-outline-variant shrink-0">
+            <button type="button" onclick="filterRules(&#39;all&#39;, this)" class="rule-tab px-2.5 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label text-label-sm">All</button>
+            <button type="button" onclick="filterRules(&#39;Activated&#39;, this)" class="rule-tab px-2.5 py-1 rounded-full text-on-surface-variant font-label text-label-sm">Activated</button>
+            <button type="button" onclick="filterRules(&#39;Pending&#39;, this)" class="rule-tab px-2.5 py-1 rounded-full text-on-surface-variant font-label text-label-sm">Pending</button>
+          </div>
+        </div>
+
+        <div id="rules-container" class="flex flex-col gap-3">
+          <!-- JS populated -->
+        </div>
+      </section>
+
+      <!-- D. Rule Execution History -->
+      <section class="bg-tertiary-container rounded-2xl p-4 border border-outline-variant flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-tertiary-container truncate">Execution History</h2>
+          <span class="font-mono text-mono-sm text-on-tertiary-container tabular-nums shrink-0">Today • 2:14 PM</span>
+        </div>
+
+        <div id="history-container" class="flex flex-col gap-2">
+          <!-- JS populated -->
+        </div>
+
+        <a href="/schedule/proposal" class="w-full py-2.5 rounded-full bg-primary text-on-primary text-center font-label text-label-md">
+          Review Schedule Recommendations
+        </a>
+      </section>
+    </main>
+
+    <!-- Rule Details Modal -->
+    <div id="rule-modal" hidden class="fixed inset-0 z-50 bg-on-surface/30 flex items-end justify-center p-4">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant shadow-lg flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span id="rm-id" class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-container font-mono text-mono-sm">R-01</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Rule Execution Details</h2>
+          </div>
+          <button type="button" onclick="closeRuleModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="bg-surface-container-low rounded-xl p-3.5 flex flex-col gap-2 font-body text-body-sm">
+          <div><strong class="text-on-surface">Condition:</strong> <span id="rm-cond" class="text-on-surface-variant"></span></div>
+          <div><strong class="text-on-surface">Action:</strong> <span id="rm-act" class="text-on-surface-variant"></span></div>
+          <div><strong class="text-on-surface">Triggering Condition:</strong> <span id="rm-trig" class="text-on-surface-variant"></span></div>
+          <div><strong class="text-on-surface">Reason:</strong> <span id="rm-reason" class="text-on-surface-variant"></span></div>
+          <div><strong class="text-on-surface">Decision Generated:</strong> <span id="rm-dec" class="text-on-surface-variant"></span></div>
+          <div><strong class="text-primary">Result:</strong> <span id="rm-res" class="text-primary"></span></div>
+        </div>
+        <button type="button" onclick="closeRuleModal()" class="w-full py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md">Close</button>
+      </div>
+    </div>
+
+    <!-- Shared Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5 h-nav-height items-center px-2">
+        <a href="/dashboard" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="/planner" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Schedule</span>
+        </a>
+        <a href="/tasks" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Tasks</span>
+        </a>
+        <a href="/chat" aria-current="page" class="flex flex-col items-center justify-center gap-1 text-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Chat</span>
+        </a>
+        <a href="/profile" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    let ruleFilter = 'all';
+    const rules = [
+      {
+        id: 'R-01',
+        condition: 'IF an examination is tomorrow',
+        action: 'THEN increase examination preparation priority.',
+        status: 'Activated',
+        trigger: 'DBMS Exam detected 16 hours away',
+        reason: 'An examination deadline (DBMS) is approaching tomorrow.',
+        decision: 'Elevate DBMS prep to High Priority and reserve 3 hours.',
+        result: 'Additional 3h study time allocated across two blocks.'
+      },
+      {
+        id: 'R-02',
+        condition: 'IF the schedule is overloaded',
+        action: 'THEN identify flexible activities for rescheduling.',
+        status: 'Activated',
+        trigger: '5:00 PM – 7:30 PM slot exceeded capacity',
+        reason: 'Evening slot had overlapping coding practice and exam prep.',
+        decision: 'Select flexible low-urgency tasks for deferral.',
+        result: 'Moved Coding Practice and Casual Reading to Sunday.'
+      },
+      {
+        id: 'R-03',
+        condition: 'IF continuous study exceeds 90 minutes',
+        action: 'THEN recommend a break.',
+        status: 'Activated',
+        trigger: 'Requested 3-hour continuous study duration',
+        reason: '3h DBMS prep exceeds the 90-minute focus constraint.',
+        decision: 'Split study into two 90m blocks with recovery.',
+        result: 'Inserted 30-minute walk & hydration break at 5:30 PM.'
+      },
+      {
+        id: 'R-04',
+        condition: 'IF an activity is marked fixed',
+        action: 'THEN prevent automatic rescheduling.',
+        status: 'Activated',
+        trigger: 'Dinner (8:00 PM) & Sleep (10:30 PM) flagged fixed',
+        reason: 'Meals and sleep are protected fixed commitments.',
+        decision: 'Exclude fixed windows from solver reallocation.',
+        result: 'Preserved all meal and sleep windows untouched.'
+      },
+      {
+        id: 'R-05',
+        condition: 'IF an assignment deadline is approaching',
+        action: 'THEN increase its priority.',
+        status: 'Pending',
+        trigger: 'SE Assignment 3 due in 54 hours',
+        reason: 'Deadline is outside the 48-hour immediate threshold.',
+        decision: 'Keep in queue for tomorrow morning evaluation.',
+        result: 'Reminder queued for tomorrow at 7:00 PM.'
+      }
+    ];
+
+    function filterRules(mode, btn) {
+      ruleFilter = mode;
+      document.querySelectorAll('.rule-tab').forEach(b => {
+        b.className = 'rule-tab px-2.5 py-1 rounded-full text-on-surface-variant font-label text-label-sm';
+      });
+      btn.className = 'rule-tab px-2.5 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label text-label-sm';
+      renderRules();
+    }
+
+    function renderRules() {
+      const wrap = document.getElementById('rules-container');
+      wrap.innerHTML = '';
+      rules.filter(r => ruleFilter === 'all' || r.status === ruleFilter).forEach(r => {
+        const isAct = r.status === 'Activated';
+        const card = document.createElement('article');
+        card.className = 'bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant shadow-sm flex flex-col gap-2.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-container font-mono text-mono-sm">${r.id}</span>
+            <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${isAct ? 'bg-success-container text-on-success-container' : 'bg-surface-container-low text-on-surface-variant'}">${r.status}</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <p class="font-body text-body-md text-on-surface font-medium">${r.condition}</p>
+            <p class="font-body text-body-sm text-primary">${r.action}</p>
+          </div>
+          <div class="bg-surface-container-low rounded-xl p-3 flex flex-col gap-1">
+            <span class="font-body text-body-sm text-on-surface-variant"><strong class="text-on-surface">Reason:</strong> ${r.reason}</span>
+            <span class="font-body text-body-sm text-on-surface"><strong class="text-primary">Result:</strong> ${r.result}</span>
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    function renderHistory() {
+      const hist = document.getElementById('history-container');
+      hist.innerHTML = '';
+      rules.filter(r => r.status === 'Activated').forEach(r => {
+        const row = document.createElement('div');
+        row.className = 'bg-surface-container-lowest rounded-xl p-3.5 flex flex-col gap-1.5';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-mono-sm text-primary">${r.id} Activated</span>
+            <button type="button" onclick="openRuleModal('${r.id}')" class="font-label text-label-sm text-primary underline">View Details</button>
+          </div>
+          <p class="font-body text-body-sm text-on-surface"><strong>Trigger:</strong> ${r.trigger}</p>
+          <p class="font-body text-body-sm text-on-surface-variant"><strong>Decision:</strong> ${r.decision}</p>
+        `;
+        hist.appendChild(row);
+      });
+    }
+
+    function openRuleModal(id) {
+      const r = rules.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById('rm-id').textContent = r.id;
+      document.getElementById('rm-cond').textContent = r.condition;
+      document.getElementById('rm-act').textContent = r.action;
+      document.getElementById('rm-trig').textContent = r.trigger;
+      document.getElementById('rm-reason').textContent = r.reason;
+      document.getElementById('rm-dec').textContent = r.decision;
+      document.getElementById('rm-res').textContent = r.result;
+      document.getElementById('rule-modal').hidden = false;
+    }
+
+    function closeRuleModal() {
+      document.getElementById('rule-modal').hidden = true;
+    }
+
+    renderRules();
+    renderHistory();
+  </script>
+
+
+<script src="/static/js/icons.js"></script>
+<script src="/static/js/interface.js"></script>
+<script src="/static/js/workspace.js"></script>
+</body></html>

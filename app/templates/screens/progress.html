@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Tracking — Time Bot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="/static/css/timebot.css">
+<link rel="stylesheet" href="/static/css/interface.css">
+<link rel="stylesheet" href="/static/css/workspace.css">
+<script src="/static/js/seed.js"></script>
+<script src="/static/js/state.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24" >
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface px-page-margin py-4 border-b border-outline-variant flex items-center justify-between gap-3">
+      <a href="/dashboard" aria-label="Back to Home" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col items-center">
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Progress &amp; Insights</h1>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Week of Dec 15 – 21</span>
+      </div>
+      <span class="w-10 h-10 rounded-full bg-primary-soft text-primary flex items-center justify-center" aria-hidden="true">
+        <span class="material-symbols-outlined text-title-lg">insights</span>
+      </span>
+    </header>
+
+    <main class="px-page-margin pt-4 flex flex-col gap-gutter-md">
+      <!-- AI Weekly Report Card -->
+      <section class="bg-primary-soft rounded-2xl p-5 border border-outline-variant flex flex-col gap-2">
+        <div class="flex items-center gap-2 text-on-primary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md">AI Weekly Report</h2>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container">
+          &#34;You completed most of your planned activities this week (84% consistency). Consider rescheduling your remaining 2 assignments to Sunday afternoon.&#34;
+        </p>
+      </section>
+
+      <!-- Key Metrics Grid -->
+      <section class="grid grid-cols-2 gap-3">
+        <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-sm flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Daily Completed</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">5 / 8</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">3 remaining today</span>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-sm flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Weekly Completed</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">32 / 38</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">2 pending assignments</span>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-sm flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Study Sessions</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-secondary tabular-nums">11 hrs</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">9 focused blocks</span>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-sm flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Exercise &amp; Breaks</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-tertiary tabular-nums">86%</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">5 walks, 14 breaks</span>
+        </div>
+      </section>
+
+      <!-- Weekly Productivity Bar Chart -->
+      <section class="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant shadow-sm flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Weekly Productivity</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">Avg 84%</span>
+        </div>
+
+        <div class="grid grid-cols-7 gap-2 items-end h-36 pt-2" role="img" aria-label="Weekly productivity bar chart from Monday to Sunday">
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-t-lg bg-primary" style="height: 85%;"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">M</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-t-lg bg-primary" style="height: 92%;"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">T</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-t-lg bg-secondary" style="height: 75%;"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">W</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-t-lg bg-primary" style="height: 88%;"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">T</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-t-lg bg-primary" style="height: 90%;"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">F</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-t-lg bg-secondary" style="height: 65%;"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">S</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-t-lg bg-surface-container-high" style="height: 45%;"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">S</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Routine Consistency Bars -->
+      <section class="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant shadow-sm flex flex-col gap-3">
+        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Routine Consistency</h2>
+
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between font-body text-body-sm">
+            <span class="text-on-surface">Study &amp; Assignments</span>
+            <span class="font-mono text-on-surface-variant tabular-nums">88%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+            <div class="h-full rounded-full bg-primary" style="width: 88%;"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between font-body text-body-sm">
+            <span class="text-on-surface">Meals &amp; Hydration</span>
+            <span class="font-mono text-on-surface-variant tabular-nums">92%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+            <div class="h-full rounded-full bg-secondary" style="width: 92%;"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between font-body text-body-sm">
+            <span class="text-on-surface">Sleep Routine (10:30 PM)</span>
+            <span class="font-mono text-on-surface-variant tabular-nums">78%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+            <div class="h-full rounded-full bg-tertiary" style="width: 78%;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5 h-nav-height items-center px-2">
+        <a href="/dashboard" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="/planner" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Schedule</span>
+        </a>
+        <a href="/tasks" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Tasks</span>
+        </a>
+        <a href="/chat" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Chat</span>
+        </a>
+        <a href="/profile" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+<script src="/static/js/icons.js"></script>
+<script src="/static/js/interface.js"></script>
+<script src="/static/js/workspace.js"></script>
+</body></html>

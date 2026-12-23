@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Settings — Time Bot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+<link rel="stylesheet" href="/static/css/timebot.css">
+<link rel="stylesheet" href="/static/css/interface.css">
+<link rel="stylesheet" href="/static/css/workspace.css">
+<script src="/static/js/seed.js"></script>
+<script src="/static/js/state.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24" >
+
+    <!-- Header -->
+    <header class="px-page-margin pt-6 pb-4 flex items-center justify-between">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Profile &amp; Settings</h1>
+      <button type="button" onclick="openEditProfile()" class="px-3.5 py-1.5 rounded-full bg-primary-soft text-on-primary-container font-label text-label-md">
+        Edit Details
+      </button>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-md">
+      <!-- Profile Identity Card -->
+      <section class="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant shadow-sm flex items-center gap-4">
+        <div id="profile-avatar" class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-headline-md shrink-0">
+          TB
+        </div>
+        <div class="flex flex-col">
+          <h2 id="prof-name" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Your profile</h2>
+          <span id="prof-role" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">University Student • Computer Science</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary mt-0.5">Wake 7:00 AM • Sleep 10:30 PM</span>
+        </div>
+      </section>
+
+      
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-prof-modal" hidden class="fixed inset-0 z-50 bg-on-surface/30 flex items-end justify-center p-4">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant shadow-lg flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-on-surface">Edit Personal Details</h2>
+          <button type="button" onclick="closeEditProfile()" aria-label="Close" class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form onsubmit="saveProfile(event)" class="flex flex-col gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Name</span>
+          <input id="p-name-in" type="text" required autocomplete="name" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Role / Department</span>
+            <input id="p-role-in" type="text" value="University Student • Computer Science" class="w-full rounded-md bg-surface border border-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <button type="submit" class="w-full py-3 rounded-full bg-primary text-on-primary font-label text-label-lg">Save Changes</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Shared Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5 h-nav-height items-center px-2">
+        <a href="/dashboard" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="/planner" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Schedule</span>
+        </a>
+        <a href="/tasks" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Tasks</span>
+        </a>
+        <a href="/chat" class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Chat</span>
+        </a>
+        <a href="/profile" aria-current="page" class="flex flex-col items-center justify-center gap-1 text-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    function togglePref(btn) {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!pressed));
+      btn.className = !pressed
+        ? 'w-12 h-7 rounded-full p-1 bg-primary flex items-center justify-end transition-colors duration-state-change'
+        : 'w-12 h-7 rounded-full p-1 bg-surface-container-highest flex items-center justify-start transition-colors duration-state-change';
+    }
+    function openEditProfile() { document.getElementById('edit-prof-modal').hidden = false; }
+    function closeEditProfile() { document.getElementById('edit-prof-modal').hidden = true; }
+    function saveProfile(e) {
+      e.preventDefault();
+      document.getElementById('prof-name').textContent = document.getElementById('p-name-in').value.trim();
+      document.getElementById('prof-role').textContent = document.getElementById('p-role-in').value.trim();
+      closeEditProfile();
+    }
+  </script>
+
+
+<script src="/static/js/icons.js"></script>
+<script src="/static/js/interface.js"></script>
+<script src="/static/js/workspace.js"></script>
+</body></html>

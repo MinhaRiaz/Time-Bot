@@ -1,0 +1,24 @@
+{% extends "auth/base.html" %}
+{% block content %}
+<div class="entry-grid">
+  <section class="entry-intro">
+    <span class="eyebrow">YOUR PERSONAL TIME COMPANION</span>
+    <h1>Make room for a balanced day.</h1>
+    <p>Keep your tasks, weekly schedule and wellness routines together in one calm workspace.</p>
+    <div class="entry-actions">
+      {% if has_account %}
+      <a class="primary-action" href="{{ url_for('auth.login') }}">Log in <span aria-hidden="true">→</span></a>
+      {% else %}
+      <a class="primary-action" href="{{ url_for('auth.signup') }}">Create your account <span aria-hidden="true">→</span></a>
+      <a class="secondary-action" href="{{ url_for('auth.login') }}">Log in</a>
+      {% endif %}
+    </div>
+  </section>
+  <aside class="entry-art" aria-label="Time Bot features">
+    <div class="art-heading"><span class="art-dot"></span> Your workspace</div>
+    <div class="art-line"><span class="art-number">01</span><div><strong>Tasks</strong><small>Prioritize what needs doing</small></div></div>
+    <div class="art-line"><span class="art-number">02</span><div><strong>Schedule</strong><small>Plan around your commitments</small></div></div>
+    <div class="art-line"><span class="art-number">03</span><div><strong>Wellness</strong><small>Make space for rest and care</small></div></div>
+  </aside>
+</div>
+{% endblock %}

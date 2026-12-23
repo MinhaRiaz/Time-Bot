@@ -1,0 +1,151 @@
+/* Shared adjustments for the Stitch layouts. */
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+}
+
+.bottom-nav-height {
+  bottom: 72px;
+}
+
+#chat-thread {
+  min-height: 45vh;
+}
+
+.material-symbols-outlined {
+  font-family: sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+.overflow-x-auto {
+  scrollbar-width: none;
+}
+
+.overflow-x-auto::-webkit-scrollbar {
+  display: none;
+}
+
+.preview-note {
+  margin: 8px 20px 12px;
+  padding: 10px 14px;
+  border: 1px solid #dee4dc;
+  border-radius: 12px;
+  background: #ebf5ed;
+  color: #183624;
+  font: 500 12px/1.5 "Poppins", "Segoe UI", sans-serif;
+}
+
+.help-dialog {
+  width: min(90vw, 380px);
+  padding: 24px;
+  margin: auto;
+  border: 1px solid #dee4dc;
+  border-radius: 20px;
+  background: white;
+  color: #1a1c19;
+  box-shadow: 0 8px 24px #1a1c1926;
+}
+
+.help-dialog::backdrop {
+  background: #1a1c194d;
+}
+
+.help-dialog h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.help-dialog p {
+  margin-bottom: 16px;
+}
+
+.help-dialog button {
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: #365641;
+  color: white;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #365641;
+  outline-offset: 3px;
+}
+
+/* Keep the mobile canvas proportions on larger screens. */
+@media (min-width: 768px) {
+  body > div.max-w-md, body > nav .max-w-md, nav[aria-label="Primary navigation"] .max-w-md {
+    max-width: 640px;
+  }
+  body > div.max-w-md {
+    border-inline: 1px solid #dee4dc;
+    min-height: 100vh;
+  }
+}
+
+@media (max-width: 420px) {
+  body:has(#task-search) header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 2px;
+  }
+
+  body:has(#task-search) header > div:first-child {
+    display: contents;
+  }
+
+  body:has(#task-search) header h1 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  body:has(#task-search) header p {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  body:has(#task-search) header > div:last-child {
+    flex-shrink: 0;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  body:has(#task-search) header a,
+  body:has(#task-search) header button {
+    white-space: nowrap;
+    padding-inline: 10px;
+  }
+
+  main > section:has(#task-search) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main > section:has(#task-search) > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
